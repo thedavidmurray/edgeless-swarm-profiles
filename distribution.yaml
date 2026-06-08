@@ -1,0 +1,12 @@
+name: edgeless-swarm-profiles
+version: 1.0.0
+description: Meta-package for the Edgeless Swarm — 5-agent Hermes profile bundle
+hermes_requires: ">=0.15.0"
+author: Edgeless Swarm
+license: MIT
+profiles:
+  - hive
+  - kilo
+  - beau
+  - scribe
+  - edgeless-cc

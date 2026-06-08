@@ -1,0 +1,6 @@
+name: kilo
+version: 1.0.0
+description: Edgeless Swarm — Kilo (Code Execution Specialist)
+hermes_requires: ">=0.15.0"
+author: Edgeless Swarm
+license: MIT

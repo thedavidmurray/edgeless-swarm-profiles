@@ -1,0 +1,212 @@
+# Edgeless Swarm — Edgeless CC Profile
+# Role: Architecture, planning, design reviews
+# Model: Claude Opus
+---
+model:
+  default: accounts/fireworks/routers/claude-sonnet-4-20250514
+  provider: custom
+  api_key: ${FIREWORKS_API_KEY}
+  base_url: https://api.fireworks.ai/inference/v1
+  api_mode: chat_completions
+  max_tokens: 100000
+
+providers:
+  image_gen: custom
+
+toolsets:
+  - terminal
+  - file
+  - web
+  - skills
+  - todo
+  - memory
+  - delegation
+  - clarify
+  - vision
+  - image_gen
+  - browser
+
+agent:
+  max_turns: 15
+  gateway_timeout: 450
+  restart_drain_timeout: 60
+  api_max_retries: 3
+  service_tier: ''
+  tool_use_enforcement: auto
+  gateway_timeout_warning: 300
+  clarify_timeout: 600
+  gateway_notify_interval: 600
+  gateway_auto_continue_freshness: 3600
+  image_input_mode: auto
+  disabled_toolsets: []
+  default_personality: edgeless-cc
+  reasoning_effort: medium
+  verbose: false
+
+terminal:
+  backend: local
+  modal_mode: auto
+  cwd: .
+  timeout: 45
+  env_passthrough: []
+  shell_init_files: []
+  auto_source_bashrc: true
+  persistent_shell: true
+
+web:
+  backend: firecrawl
+  search_backend: ''
+  extract_backend: ''
+  use_gateway: true
+
+browser:
+  inactivity_timeout: 120
+  command_timeout: 30
+  record_sessions: false
+  allow_private_urls: false
+  engine: auto
+  auto_local_for_private_urls: true
+  dialog_policy: must_respond
+  dialog_timeout_s: 300
+  use_gateway: true
+
+checkpoints:
+  enabled: true
+  max_snapshots: 50
+  max_total_size_mb: 500
+  max_file_size_mb: 10
+  auto_prune: false
+  retention_days: 7
+  delete_orphans: true
+  min_interval_hours: 24
+
+file_read_max_chars: 100000
+
+tool_output:
+  max_bytes: 50000
+  max_lines: 2000
+  max_line_length: 2000
+
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: false
+  warn_after:
+    exact_failure: 2
+    same_tool_failure: 3
+    idempotent_no_progress: 2
+  hard_stop_after:
+    exact_failure: 5
+    same_tool_failure: 8
+    idempotent_no_progress: 5
+
+compression:
+  enabled: true
+  threshold: 0.5
+  target_ratio: 0.2
+  protect_last_n: 20
+  hygiene_hard_message_limit: 400
+  protect_first_n: 3
+  abort_on_summary_failure: false
+
+prompt_caching:
+  cache_ttl: 5m
+
+context:
+  engine: lcm
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 20000
+  user_char_limit: 10000
+  provider: default
+  flush_min_turns: 2
+  nudge_interval: 10
+
+delegation:
+  model: accounts/fireworks/routers/claude-sonnet-4-20250514
+  provider: custom
+  base_url: https://api.fireworks.ai/inference/v1
+  api_key: ${FIREWORKS_API_KEY}
+  api_mode: ''
+  inherit_mcp_toolsets: true
+  max_iterations: 50
+  child_timeout_seconds: 600
+  reasoning_effort: ''
+  max_concurrent_children: 3
+  max_spawn_depth: 1
+  orchestrator_enabled: true
+  subagent_auto_approve: false
+  default_toolsets:
+    - terminal
+    - file
+    - web
+
+skills:
+  external_dirs: []
+  template_vars: true
+  inline_shell: false
+  inline_shell_timeout: 10
+  guard_agent_created: false
+  creation_nudge_interval: 15
+
+discord:
+  enabled: false
+  require_mention: true
+  free_response_channels: ''
+  allowed_channels: ''
+  auto_thread: false
+  thread_require_mention: false
+  history_backfill: true
+  history_backfill_limit: 50
+  reactions: true
+  channel_prompts: {}
+  dm_role_auth_guild: ''
+  server_actions: ''
+  allow_any_attachment: false
+  max_attachment_bytes: 33554432
+  sync_commands: false
+  allowed_guilds: ''
+  bot_token: ${DISCORD_BOT_TOKEN_EDGELESS_CC}
+
+telegram:
+  enabled: false
+  reactions: false
+  channel_prompts: {}
+  allowed_chats: ''
+
+cron:
+  wrap_response: true
+  max_parallel_jobs: null
+
+approvals:
+  mode: manual
+  timeout: 60
+  cron_mode: deny
+  destructive_slash_confirm: true
+  mcp_reload_confirm: true
+
+budget:
+  cycle_budget_per_hour: 60
+  halt_threshold: 1.0
+  metered: false
+  provider: custom
+  provider_model: llama-3.3-70b-versatile
+  token_budget_per_day: 1000000
+  warning_threshold: 0.9
+
+kanban:
+  dispatch_in_gateway: true
+  dispatch_interval_seconds: 60
+  failure_limit: 2
+  worker_log_rotate_bytes: 2097152
+  worker_log_backup_count: 1
+  orchestrator_profile: ''
+  default_assignee: ''
+  max_in_progress_per_profile: null
+  auto_decompose: true
+  auto_decompose_per_tick: 3
+  dispatch_stale_timeout_seconds: 14400
+
+logging:
+  level: info
